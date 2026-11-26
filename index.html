@@ -40,6 +40,38 @@
     .badge-vagas { font-size: 13px; padding: 4px 8px; border-radius: 4px; background-color: #2ecc71; color: #000; font-weight: bold; display: inline-block; width: fit-content; }
     .badge-manutencao { background-color: #e67e22; color: #fff; }
 
+    /* BLOCO DO QR CODE NO MENU */
+    .qr-container {
+      margin-top: auto;
+      background-color: #2f3640;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #34495e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    #qrcode {
+      background-color: #ffffff;
+      padding: 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    #qrcode img, #qrcode canvas {
+      display: block;
+    }
+    .qr-container span {
+      font-size: 13px;
+      font-weight: bold;
+      color: #f1c40f;
+    }
+    .qr-container small {
+      font-size: 11px;
+      color: #dcdde1;
+    }
+
     /* ÁREA PRINCIPAL */
     .main-content { flex: 1; padding: 30px; text-align: center; overflow-y: auto; }
     .andar-container { display: none; }
@@ -161,12 +193,14 @@
       .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 15px; }
       .sidebar h2 { width: 100%; margin-bottom: 5px; padding-bottom: 8px; }
       .menu-btn { flex: 1; min-width: 140px; padding: 10px; }
+      .qr-container { width: 100%; flex-direction: row; justify-content: center; margin-top: 5px; padding: 10px; }
     }
   </style>
 
-  <!-- SDKs do Firebase -->
+  <!-- SDKs do Firebase e Biblioteca de QR Code -->
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 
@@ -188,6 +222,15 @@
       <span class="menu-titulo">3º Andar</span>
       <span class="badge-vagas" id="cont-andar3">10 livres</span>
     </button>
+
+    <!-- QR CODE DO PRÓPRIO SITE -->
+    <div class="qr-container">
+      <div id="qrcode"></div>
+      <div>
+        <span>📱 Acesse pelo Celular</span><br>
+        <small>Aponte a câmera para abrir o painel</small>
+      </div>
+    </div>
   </aside>
 
   <!-- TELAS DOS ANDARES -->
@@ -255,6 +298,18 @@
   </div>
 
   <script>
+    // ==========================================
+    // GERAÇÃO AUTOMÁTICA DO QR CODE DO SITE
+    // ==========================================
+    new QRCode(document.getElementById("qrcode"), {
+      text: window.location.href,
+      width: 120,
+      height: 120,
+      colorDark: "#1e272e",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
     // ==========================================
     // CONFIGURAÇÃO DE TARIFAS (EDITE AQUI)
     // ==========================================
